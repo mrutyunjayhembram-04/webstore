@@ -1,0 +1,849 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zetronix - Complete E-commerce Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+        .logo i {
+            margin-right: 10px;
+        }
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        nav ul li {
+            margin-left: 25px;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 17px;
+            transition: all 0.3s ease;
+        }
+        nav ul li a:hover {
+            color: #ffde7a;
+        }
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+        }
+        .cart-count {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background-color: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1607082350899-7e105aa886ae?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') no-repeat center center/cover;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
+        .btn {
+            display: inline-block;
+            background: #6a11cb;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            background: #2575fc;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        /* Products Section */
+        .section-title {
+            text-align: center;
+            margin: 40px 0 30px;
+            font-size: 32px;
+            color: #2c3e50;
+        }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .product {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .product:hover {
+            transform: translateY(-5px);
+        }
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .product-content {
+            padding: 20px;
+        }
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+        .product-price {
+            font-size: 20px;
+            font-weight: 700;
+            color: #6a11cb;
+            margin-bottom: 15px;
+        }
+        .product-btn {
+            background: #6a11cb;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: background 0.3s ease;
+        }
+        .product-btn:hover {
+            background: #2575fc;
+        }
+        /* Shopping Cart */
+        .cart {
+            display: none;
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 350px;
+            height: 100%;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
+            z-index: 101;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        .cart-visible {
+            display: block;
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #ff4757;
+        }
+        .cart-items {
+            margin-bottom: 20px;
+        }
+        .cart-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+        .cart-item-details {
+            flex-grow: 1;
+        }
+        .cart-item-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        .cart-item-price {
+            color: #6a11cb;
+            font-weight: 700;
+        }
+        .remove-item {
+            color: #ff4757;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .cart-total {
+            font-size: 20px;
+            font-weight: 700;
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        .checkout-btn {
+            background: #6a11cb;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            width: 100%;
+            transition: background 0.3s ease;
+        }
+        .checkout-btn:hover {
+            background: #2575fc;
+        }
+        /* Forms */
+        .form-container {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            max-width: 500px;
+            width: 90%;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+            z-index: 102;
+        }
+        .form-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 101;
+        }
+        .close-form {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #ff4757;
+        }
+        .form-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .form-switch {
+            text-align: center;
+            margin-top: 20px;
+        }
+        /* Footer */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 20px;
+            padding: 0 20px;
+        }
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        .footer-section p, .footer-section a {
+            color: #ecf0f1;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+        .footer-section a:hover {
+            color: #ffde7a;
+        }
+        .social-icons a {
+            display: inline-block;
+            margin-right: 15px;
+            font-size: 20px;
+        }
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        .pagination button {
+            background: #6a11cb;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            margin: 0 5px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .pagination button:hover {
+            background: #2575fc;
+        }
+        .pagination button.active {
+            background: #2575fc;
+        }
+        /* User Info */
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+        .user-name {
+            margin-right: 15px;
+            font-weight: 500;
+        }
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            nav ul {
+                margin-top: 15px;
+                justify-content: center;
+            }
+            nav ul li {
+                margin: 0 10px;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+            .hero p {
+                font-size: 18px;
+            }
+            .cart {
+                width: 100%;
+            }
+            .footer-content {
+                flex-direction: column;
+            }
+            .user-info {
+                margin-top: 15px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-shopping-bag"></i>
+                Zetronix
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Home</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li>
+                        <div class="cart-icon" id="cartIcon">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count">0</span>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="user-info" id="userInfo" style="display: none;">
+                            <span class="user-name" id="userName"></span>
+                            <button class="btn" id="logoutBtn" style="padding: 8px 15px;">Logout</button>
+                        </div>
+                        <a href="#" id="loginBtn">Login</a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Welcome to Zetronix</h1>
+            <p>Discover amazing products at great prices. Shopping made easy!</p>
+            <a href="#products" class="btn">Shop Now</a>
+        </div>
+    </section>
+    <!-- Products Section -->
+    <section class="container">
+        <h2 class="section-title" id="products">Our Products</h2>
+        <div class="products" id="productList">
+            <!-- Products will be dynamically added here -->
+        </div>
+        <!-- Pagination -->
+        <div class="pagination" id="pagination">
+            <!-- Pagination buttons will be added here -->
+        </div>
+    </section>
+    <!-- Shopping Cart -->
+    <div class="cart" id="cart">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-cart" id="closeCart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Cart items will be dynamically added here -->
+        </div>
+        <div class="cart-total" id="cartTotal">Total: ₹0.00</div>
+        <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+    <!-- Login/Register Form -->
+    <div class="form-overlay" id="formOverlay"></div>
+    <div class="form-container" id="authForm">
+        <button class="close-form" id="closeAuthForm">&times;</button>
+        <h2 class="form-title" id="formTitle">Login</h2>
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">Login</button>
+        </form>
+        <div class="form-switch">
+            <p>Don't have an account? <a href="#" id="switchToRegister">Register</a></p>
+        </div>
+    </div>
+    <!-- About Section -->
+    <section class="container" id="about">
+        <h2 class="section-title">About Us</h2>
+        <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);">
+            <p style="margin-bottom: 20px;">Zetronix is your one-stop destination for all your shopping needs. We offer quality products at affordable prices with fast shipping and excellent customer service.</p>
+            <p>Our mission is to make online shopping easy, convenient, and enjoyable for everyone. With a wide range of products and secure payment options, we strive to provide the best shopping experience.</p>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section class="container" id="contact" style="margin-top: 50px;">
+        <h2 class="section-title">Contact Us</h2>
+        <div style="background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);">
+            <p style="margin-bottom: 15px;"><i class="fas fa-map-marker-alt"></i> 123 Shopping Street, Retail City</p>
+            <p style="margin-bottom: 15px;"><i class="fas fa-phone"></i> +91 98765 43210</p>
+            <p style="margin-bottom: 15px;"><i class="fas fa-envelope"></i> info@zetronix.com</p>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-section">
+                <h3>About Us</h3>
+                <p>Zetronix is your one-stop destination for all your shopping needs. We offer quality products at affordable prices.</p>
+            </div>
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <a href="#">Home</a>
+                <a href="#products">Products</a>
+                <a href="#about">About Us</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <p><i class="fas fa-map-marker-alt"></i> 123 Shopping Street, Retail City</p>
+                <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fas fa-envelope"></i> info@zetronix.com</p>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Zetronix. All rights reserved.</p>
+        </div>
+    </footer>
+    <script>
+        // Sample product data - 50 products
+        const products = [
+            { id: 1, name: "Wireless Headphones", price: 7499, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80", description: "High-quality wireless headphones with noise cancellation." },
+            { id: 2, name: "Smart Watch", price: 14999, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1099&q=80", description: "Feature-rich smartwatch with health monitoring." },
+            { id: 3, name: "Bluetooth Speaker", price: 5999, image: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1165&q=80", description: "Portable Bluetooth speaker with excellent sound quality." },
+            { id: 4, name: "Gaming Mouse", price: 4499, image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1167&q=80", description: "Precision gaming mouse with RGB lighting." },
+            { id: 5, name: "Laptop Backpack", price: 3749, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80", description: "Durable laptop backpack with multiple compartments." },
+            { id: 6, name: "Wireless Earbuds", price: 9749, image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1172&q=80", description: "True wireless earbuds with charging case." },
+            { id: 7, name: "Mechanical Keyboard", price: 6749, image: "https://images.unsplash.com/photo-1541140532154-b024d705b90a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80", description: "Mechanical keyboard with customizable RGB lighting." },
+            { id: 8, name: "Fitness Tracker", price: 3749, image: "https://images.unsplash.com/photo-1575311373936-9e857a836aaba?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=725&q=80", description: "Track your fitness goals with this advanced fitness tracker." },
+            { id: 9, name: "Portable SSD", price: 11249, image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80", description: "High-speed portable SSD for all your storage needs." },
+            { id: 10, name: "Gaming Chair", price: 18749, image: "https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80", description: "Ergonomic gaming chair with lumbar support." },
+            { id: 11, name: "Smart Home Hub", price: 9749, image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80", description: "Control your smart home devices with this hub." },
+            { id: 12, name: "Wireless Charger", price: 2999, image: "https://images.unsplash.com/photo-1572569511254-d8f925fe2cbb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1889&q=80", description: "Fast wireless charger for compatible devices." },
+            { id: 13, name: "Action Camera", price: 22499, image: "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80", description: "4K action camera for capturing your adventures." },
+            { id: 14, name: "Noise Cancelling Earbuds", price: 13499, image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1172&q=80", description: "Premium noise cancelling earbuds with excellent sound." },
+            { id: 15, name: "External Monitor", price: 18749, image: "https://images.unsplash.com/photo-1544144433-d98affa16d1a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1171&q=80", description: "24-inch external monitor with HD resolution." },
+            { id: 16, name: "Graphic Tablet", price: 14999, image: "https://images.unsplash.com/photo-1587614382346-4ec70e388b28?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80", description: "Digital graphic tablet for artists and designers." },
+            { id: 17, name: "Smart Bulb", price: 2249, image: "https://images.unsplash.com/photo-1518818608557-5227f8e8db10?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80", description: "Color changing smart bulb with app control." },
+            { id: 18, name: "Webcam", price: 5249, image: "https://images.unsplash.com/photo-1530841377377-3ff06c0ca713?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80", description: "HD webcam for streaming and video calls." },
+            { id: 19, name: "Portable Projector", price: 26249, image: "https://images.unsplash.com/photo-1593341646780-2cbab4761144?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80", description: "Compact portable projector for movies and presentations." },
+            { id: 20, name: "VR Headset", price: 29999, image: "https://images.unsplash.com/photo-1593118247619-e2d6f056869e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80", description: "Immersive VR headset for gaming and experiences." },
+            { id: 21, name: "Digital Photo Frame", price: 5999, image: "https://images.unsplash.com/photo-1586348943529-beaae6c28db9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=415&q=80", description: "Digital photo frame with Wi-Fi connectivity." },
+            { id: 22, name: "Electric Kettle", price: 3449, image: "https://images.unsplash.com/photo-1606753180157-8de25cf7a99?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80", description: "Fast-boiling electric kettle with automatic shutoff." },
+            { id: 23, name: "Air Purifier", price: 14249, image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80", description: "HEPA air purifier for cleaner indoor air." },
+            { id: 24, name: "Robot Vacuum", price: 22499, image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80", description: "Smart robot vacuum with mapping technology." },
+            { id: 25, name: "Blender", price: 6749, image: "https://images.unsplash.com/photo-1573521193826-58c7dc2e13e3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80", description: "High-powered blender for smoothies and more." },
+            { id: 26, name: "Coffee Maker", price: 9749, image: "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80", description: "Programmable coffee maker with thermal carafe." },
+            { id: 27, name: "Standing Desk", price: 26249, image: "https://images.unsplash.com/photo-1591017403286-fd8493524e1e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80", description: "Height adjustable standing desk for home office." },
+            { id: 28, name: "Ergonomic Office Chair", price: 17249, image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1158&q=80", description: "Ergonomic office chair with lumbar support." },
+            { id: 29, name: "Yoga Mat", price: 2999, image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1220&q=80", description: "Eco-friendly yoga mat with non-slip surface." },
+            { id: 30, name: "Dumbbell Set", price: 11249, image: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80", description: "Adjustable dumbbell set for home workouts." },
+            { id: 31, name: "Resistance Bands", price: 2249, image: "https://images.unsplash.com/photo-1598974357801-cbca100e65d3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80", description: "Set of resistance bands for strength training." },
+            { id: 32, name: "Running Shoes", price: 8999, image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80", description: "Lightweight running shoes with cushioning." },
+            { id: 33, name: "Water Bottle", price: 1874, image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80", description: "Insulated water bottle that keeps drinks cold for 24 hours." },
+            { id: 34, name: "Backpack", price: 5999, image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80", description: "Durable backpack with laptop compartment." },
+            { id: 35, name: "Sunglasses", price: 6749, image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1160&q=80", description: "Polarized sunglasses with UV protection." },
+            { id: 36, name: "Watch", price: 11999, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1099&q=80", description: "Elegant watch with leather strap." },
+            { id: 37, name: "Wallet", price: 3749, image: "https://images.unsplash.com/photo-1627123424574-724758594e93?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80", description: "Minimalist wallet with RFID protection." },
+            { id: 38, name: "Phone Case", price: 2249, image: "https://images.unsplash.com/photo-1601593346740-9251128092c3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80", description: "Protective phone case with drop protection." },
+            { id: 39, name: "Power Bank", price: 4499, image: "https://images.unsplash.com/photo-1597762807902-eb886adeb2df?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1160&q=80", description: "High-capacity power bank for charging on the go." },
+            { id: 40, name: "USB-C Hub", price: 6749, image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80", description: "Multi-port USB-C hub for laptops." },
+            { id: 41, name: "Desk Lamp", price: 3749, image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80", description: "LED desk lamp with adjustable brightness." },
+            { id: 42, name: "Wireless Mouse", price: 3449, image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1167&q=80", description: "Ergonomic wireless mouse with silent clicks." },
+            { id: 43, name: "Laptop Stand", price: 5249, image: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80", description: "Adjustable laptop stand for better ergonomics." },
+            { id: 44, name: "Desk Organizer", price: 2599, image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1158&q=80", description: "Desk organizer with compartments for supplies." },
+            { id: 45, name: "Whiteboard", price: 6749, image: "https://images.unsplash.com/photo-1635195514628-958d2c4d91d1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=627&q=80", description: "Magnetic whiteboard for office or home use." },
+            { id: 46, name: "Stapler", price: 1499, image: "https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1074&q=80", description: "Heavy-duty stapler for office use." },
+            { id: 47, name: "Paper Shredder", price: 9749, image: "https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80", description: "Cross-cut paper shredder for security." },
+            { id: 48, name: "Calculator", price: 2249, image: "https://images.unsplash.com/photo-1587145820266-a5951ee6f620?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1160&q=80", description: "Financial calculator with large display." },
+            { id: 49, name: "Printer", price: 14999, image: "https://images.unsplash.com/photo-1590874103328-eac38a683ce7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80", description: "All-in-one wireless printer." },
+            { id: 50, name: "Scanner", price: 11249, image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80", description: "High-speed document scanner." }
+        ];
+        // DOM Elements
+        const productList = document.getElementById('productList');
+        const cartIcon = document.getElementById('cartIcon');
+        const cart = document.getElementById('cart');
+        const closeCart = document.getElementById('closeCart');
+        const cartItems = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const loginBtn = document.getElementById('loginBtn');
+        const authForm = document.getElementById('authForm');
+        const formOverlay = document.getElementById('formOverlay');
+        const formTitle = document.getElementById('formTitle');
+        const loginForm = document.getElementById('loginForm');
+        const switchToRegister = document.getElementById('switchToRegister');
+        const pagination = document.getElementById('pagination');
+        const closeAuthForm = document.getElementById('closeAuthForm');
+        const userInfo = document.getElementById('userInfo');
+        const userName = document.getElementById('userName');
+        const logoutBtn = document.getElementById('logoutBtn');
+        // Cart state
+        let cartData = [];
+        let isRegistering = false;
+        let currentPage = 1;
+        const productsPerPage = 9;
+        let loggedInUser = null;
+        // Display products with pagination
+        function displayProducts(page = 1) {
+            currentPage = page;
+            productList.innerHTML = '';
+            const startIndex = (page - 1) * productsPerPage;
+            const endIndex = startIndex + productsPerPage;
+            const paginatedProducts = products.slice(startIndex, endIndex);
+            paginatedProducts.forEach(product => {
+                const productElement = document.createElement('div');
+                productElement.classList.add('product');
+                productElement.innerHTML = `
+                    <img src="${product.image}" alt="${product.name}" class="product-img">
+                    <div class="product-content">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-price">₹${product.price.toFixed(2)}</p>
+                        <button class="product-btn" onclick="addToCart(${product.id})">Add to Cart</button>
+                    </div>
+                `;
+                productList.appendChild(productElement);
+            });
+            updatePagination();
+        }
+        // Update pagination buttons
+        function updatePagination() {
+            const totalPages = Math.ceil(products.length / productsPerPage);
+            pagination.innerHTML = '';
+            for (let i = 1; i <= totalPages; i++) {
+                const button = document.createElement('button');
+                button.textContent = i;
+                if (i === currentPage) {
+                    button.classList.add('active');
+                }
+                button.addEventListener('click', () => displayProducts(i));
+                pagination.appendChild(button);
+            }
+        }
+        // Add to cart
+        function addToCart(productId) {
+            if (!loggedInUser) {
+                alert('Please login first to add items to your cart');
+                showAuthForm();
+                return;
+            }
+            const product = products.find(p => p.id === productId);
+            const existingItem = cartData.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cartData.push({...product, quantity: 1});
+            }
+            updateCart();
+            alert(`${product.name} added to cart!`);
+        }
+        // Remove from cart
+        function removeFromCart(productId) {
+            cartData = cartData.filter(item => item.id !== productId);
+            updateCart();
+        }
+        // Update cart
+        function updateCart() {
+            const cartCount = document.querySelector('.cart-count');
+            cartCount.textContent = cartData.reduce((total, item) => total + item.quantity, 0);
+            cartItems.innerHTML = '';
+            let total = 0;
+            cartData.forEach(item => {
+                const cartItemElement = document.createElement('div');
+                cartItemElement.classList.add('cart-item');
+                cartItemElement.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-img">
+                    <div class="cart-item-details">
+                        <h3 class="cart-item-title">${item.name}</h3>
+                        <p class="cart-item-price">₹${item.price.toFixed(2)} x ${item.quantity}</p>
+                        <button class="remove-item" onclick="removeFromCart(${item.id})">Remove</button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItemElement);
+                total += item.price * item.quantity;
+            });
+            cartTotal.textContent = `Total: ₹${total.toFixed(2)}`;
+        }
+        // Toggle cart
+        cartIcon.addEventListener('click', () => {
+            cart.classList.add('cart-visible');
+        });
+        closeCart.addEventListener('click', () => {
+            cart.classList.remove('cart-visible');
+        });
+        // Checkout
+        checkoutBtn.addEventListener('click', () => {
+            if (cartData.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+            alert('Order placed successfully! Thank you for your purchase.');
+            cartData = [];
+            updateCart();
+            cart.classList.remove('cart-visible');
+        });
+        // Show auth form
+        function showAuthForm() {
+            authForm.style.display = 'block';
+            formOverlay.style.display = 'block';
+        }
+        // Hide auth form
+        function hideAuthForm() {
+            authForm.style.display = 'none';
+            formOverlay.style.display = 'none';
+            document.getElementById('email').value = '';
+            document.getElementById('password').value = '';
+        }
+        // Toggle login/register form
+        loginBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (loggedInUser) {
+                // Log out if already logged in
+                loggedInUser = null;
+                userInfo.style.display = 'none';
+                loginBtn.style.display = 'block';
+                alert('You have been logged out');
+            } else {
+                // Show login form
+                showAuthForm();
+            }
+        });
+        // Close auth form
+        closeAuthForm.addEventListener('click', () => {
+            hideAuthForm();
+        });
+        // Switch between login and register
+        switchToRegister.addEventListener('click', (e) => {
+            e.preventDefault();
+            isRegistering = !isRegistering;
+            formTitle.textContent = isRegistering ? 'Register' : 'Login';
+            switchToRegister.textContent = isRegistering ? 'Login' : 'Register';
+        });
+        // Form submission
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            if (isRegistering) {
+                // Registration logic
+                if (localStorage.getItem('user_' + email)) {
+                    alert('User already exists with this email');
+                    return;
+                }
+                localStorage.setItem('user_' + email, JSON.stringify({
+                    email: email,
+                    password: password,
+                    name: email.split('@')[0] // Simple name from email
+                }));
+                alert(`Registration successful for ${email}`);
+            } else {
+                // Login logic
+                const user = JSON.parse(localStorage.getItem('user_' + email));
+                if (!user || user.password !== password) {
+                    alert('Invalid email or password');
+                    return;
+                }
+                alert(`Login successful for ${email}`);
+                loggedInUser = user;
+                userName.textContent = user.name;
+                userInfo.style.display = 'flex';
+                loginBtn.style.display = 'none';
+            }
+            hideAuthForm();
+        });
+        // Logout functionality
+        logoutBtn.addEventListener('click', () => {
+            loggedInUser = null;
+            userInfo.style.display = 'none';
+            loginBtn.style.display = 'block';
+            alert('You have been logged out');
+        });
+        // Check if user is logged in
+        const users = Object.keys(localStorage).filter(key => key.startsWith('user_'));
+        if (users.length > 0) {
+            // For simplicity, assume the first user is the logged-in user
+            loggedInUser = JSON.parse(localStorage.getItem(users[0]));
+            if (loggedInUser) {
+                userName.textContent = loggedInUser.name;
+                userInfo.style.display = 'flex';
+                loginBtn.style.display = 'none';
+            }
+        }
+
+        // Initialize the page
+        displayProducts();
+        if (!loggedInUser) {
+            showAuthForm();
+        }
+    </script>
+</body>
+</html>
+```
